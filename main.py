@@ -24,6 +24,9 @@ def main() -> int:
     if text != text.strip():
         print("error: review has leading or trailing whitespace", file=sys.stderr)
         return 1
+    if "\n" in text or "\r" in text:
+        print("error: review must be a single line", file=sys.stderr)
+        return 1
     # len() counts Unicode code points, which is what the gate counts.
     n = len(text)
     if not 1 <= n <= 130:
@@ -34,7 +37,7 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
-    print(f"wrote {n} characters to {path}")
+    print(f"wrote {n} characters ({len(text.split())} words) to {path}")
     return 0
 
 
